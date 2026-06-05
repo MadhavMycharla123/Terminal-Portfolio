@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madhav CyberOps Terminal | SOC Analyst Portfolio</title>
+  <meta name="description" content="Madhavkumar Mycharla — Computer Technician & Aspiring SOC Analyst. Interactive cybersecurity portfolio with hacking simulations, TryHackMe progress, and vulnerability scanner showcase.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberBlack: '#050505',
+            terminalGreen: '#00FF41',
+            cyberBlue: '#00D9FF',
+            alertRed: '#FF0033'
+          },
+          fontFamily: { mono: ['"Fira Code"', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%2300FF41' font-family='monospace'>$_</text></svg>">
+</head>
+<body class="bg-cyberBlack text-terminalGreen font-mono overflow-hidden h-screen w-screen relative">
+
+  <!-- CRT Overlay -->
+  <div class="crt-overlay pointer-events-none fixed inset-0 z-50"></div>
+
+  <!-- Matrix Background -->
+  <div id="particles" class="fixed inset-0 z-0 overflow-hidden pointer-events-none"></div>
+
+  <!-- ===================== BOOT SEQUENCE ===================== -->
+  <div id="boot-sequence" class="fixed inset-0 z-50 bg-black flex items-center justify-center p-4 md:p-8 overflow-hidden font-mono">
+    <!-- Top Status Bar -->
+    <div class="absolute top-0 left-0 right-0 h-10 border-b border-gray-900 bg-black/80 backdrop-blur-md flex items-center justify-between px-6 z-20">
+      <div class="flex items-center gap-4">
+        <div class="flex gap-1.5">
+          <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/40"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/40"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/40"></div>
+        </div>
+        <div class="text-[10px] text-gray-500 tracking-widest uppercase">
+          root@madhav:~$ <span class="text-terminalGreen">[SECURE]</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1 border border-terminalGreen/30 rounded bg-terminalGreen/5 text-terminalGreen text-[10px] font-bold tracking-widest animate-pulse">
+          ANALYST ACTIVE <i class="fa-solid fa-chevron-right ml-1"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Reactive Skull Container -->
+    <div id="skull-container" class="absolute right-[-5%] top-1/2 -translate-y-1/2 w-[55%] h-[85%] opacity-30 pointer-events-none select-none transition-all duration-300">
+      <div class="relative w-full h-full">
+        <!-- Main Skull -->
+        <img id="boot-skull" src="cyber_skull_premium_matrix.png" alt="Security Skull" class="w-full h-full object-contain drop-shadow-[0_0_40px_rgba(0,255,65,0.5)]">
+        <!-- Glitch Overlays -->
+        <div id="skull-glitch" class="absolute inset-0 bg-terminalGreen mix-blend-overlay opacity-0 pointer-events-none transition-opacity duration-100"></div>
+      </div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-5xl h-full flex flex-col">
+      
+      <!-- Top Title Area -->
+      <div class="mb-6 shrink-0">
+        <div class="text-3xl md:text-6xl font-black tracking-tighter text-terminalGreen text-glow-green mb-1 uppercase italic leading-none">
+          MADHAV_MYCHARLA
+        </div>
+        <div class="flex items-center gap-4 text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-widest">
+          <span>Cyber Defense System</span>
+          <span class="text-gray-800">|</span>
+          <span>SOC Analyst Console</span>
+          <span class="text-gray-800">|</span>
+          <span class="text-white">Type <span class="text-terminalGreen">help</span> to explore</span>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col md:flex-row gap-8 overflow-hidden">
+        <!-- Left: Boot Log -->
+        <div class="w-full md:w-1/2 flex flex-col overflow-hidden">
+          <div class="text-terminalGreen text-xs font-bold mb-4 uppercase tracking-widest cursor-blink">Initializing System...</div>
+          <div id="boot-text" class="flex-1 space-y-1 font-mono text-[11px] md:text-sm overflow-y-auto scrollbar-hide">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Status Box (Only shown when enough items are loaded) -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6">
+          <!-- System Status Box -->
+          <div id="boot-status-box" class="border border-gray-800 bg-gray-900/40 rounded p-4 opacity-0 transition-opacity duration-500">
+            <div class="text-terminalGreen text-[10px] font-bold uppercase mb-3 tracking-widest border-b border-gray-800 pb-2">System Status</div>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <div class="flex justify-between"><span class="text-gray-500">User:</span> <span class="text-white">root@madhav</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Clearance:</span> <span class="text-white">LEVEL 7 (ANALYST)</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Uptime:</span> <span id="boot-uptime" class="text-white">00:00:00</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">IP:</span> <span class="text-white">10.0.0.12</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Location:</span> <span class="text-white">Cyber Space</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Status:</span> <span class="text-terminalGreen font-bold">SECURE</span></div>
+            </div>
+          </div>
+
+          <!-- Loading Interface -->
+          <div class="mt-auto">
+            <div class="text-terminalGreen text-[10px] font-bold uppercase mb-2 tracking-widest">Loading Interface</div>
+            <div id="boot-progress" class="flex items-center gap-4 hidden">
+              <div class="flex-1 bg-gray-900 h-6 rounded overflow-hidden border border-gray-800 relative">
+                <div id="progress-bar" class="h-full w-0 bg-terminalGreen progress-striped transition-all duration-300"></div>
+              </div>
+              <div id="progress-percent" class="text-terminalGreen font-bold text-sm min-w-[40px]">0%</div>
+            </div>
+          </div>
+
+          <!-- Tip -->
+          <div id="boot-tip" class="border border-gray-800/50 bg-gray-900/20 p-3 rounded opacity-0 transition-opacity duration-1000">
+            <div class="flex items-start gap-3 text-[10px] text-gray-500 leading-relaxed">
+              <i class="fa-regular fa-lightbulb text-terminalGreen mt-0.5"></i>
+              <span><span class="text-terminalGreen font-bold">TIP:</span> Try command <span class="text-white font-bold">'scenarios'</span> to experience live security simulations and response protocols.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skip Button -->
+      <div id="boot-skip-hint" class="mt-8 text-center hidden shrink-0">
+        <span class="text-gray-600 text-[10px] animate-pulse uppercase tracking-[0.3em] cursor-pointer hover:text-terminalGreen transition-colors">[ Press any key to bypass boot sequence ]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Terminated Screen -->
+  <div id="session-terminated" class="fixed inset-0 z-20 bg-black hidden flex-col items-center justify-center text-center p-8 opacity-0 transition-opacity duration-700">
+    <div class="text-alertRed text-6xl mb-6"><i class="fa-solid fa-power-off"></i></div>
+    <div class="text-white text-2xl font-bold mb-2">SESSION TERMINATED</div>
+    <div class="text-gray-500 text-sm mb-8">Analyst madhav has been logged out. All tokens cleared.</div>
+    <button onclick="location.reload()" class="border border-terminalGreen text-terminalGreen px-6 py-2 rounded hover:bg-terminalGreen hover:text-black transition-all text-sm font-bold">[ REBOOT SYSTEM ]</button>
+  </div>
+
+  <!-- ===================== TERMINAL INTERFACE ===================== -->
+  <div id="terminal-interface" class="fixed inset-0 z-10 flex flex-col p-3 md:p-6">
+    <div class="flex flex-col h-full max-w-5xl w-full mx-auto border border-gray-800 rounded-xl overflow-hidden shadow-[0_0_40px_rgba(0,255,65,0.1)] bg-black/90 backdrop-blur-md">
+
+      <!-- Terminal Top Bar -->
+      <div class="flex items-center justify-between px-4 py-2.5 bg-gray-950 border-b border-gray-800 select-none shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="flex gap-1.5">
+            <div class="w-3 h-3 rounded-full bg-alertRed glow-red"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-terminalGreen glow-green"></div>
+          </div>
+          <span class="text-gray-500 text-xs tracking-wider">root@madhav:~$ [SECURE]</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="status-badge badge-online text-xs">ANALYST ACTIVE</span>
+          <i class="fa-solid fa-terminal text-terminalGreen text-sm"></i>
+        </div>
+      </div>
+
+      <!-- ASCII Banner + Welcome (static, always visible) -->
+      <div class="px-5 pt-5 shrink-0">
+        <!-- Desktop ASCII -->
+        <div class="hidden md:block overflow-x-auto">
+          <pre class="ascii-art text-xs leading-tight">
+  ███╗   ███╗ █████╗ ██████╗ ██╗  ██╗ █████╗ ██╗   ██╗
+  ████╗ ████║██╔══██╗██╔══██╗██║  ██║██╔══██╗██║   ██║
+  ██╔████╔██║███████║██║  ██║███████║███████║██║   ██║
+  ██║╚██╔╝██║██╔══██║██║  ██║██╔══██║██╔══██║╚██╗ ██╔╝
+  ██║ ╚═╝ ██║██║  ██║██████╔╝██║  ██║██║  ██║ ╚████╔╝
+  ╚═╝     ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝  ╚═══╝</pre>
+        </div>
+        <!-- Mobile header -->
+        <div class="md:hidden">
+          <div class="text-terminalGreen font-bold text-xl text-glow-green">MADHAV CYBEROPS</div>
+          <div class="text-cyberBlue text-xs tracking-widest">[ SOC ANALYST TERMINAL v3.1 ]</div>
+        </div>
+        <p class="text-gray-500 text-xs mt-2 mb-1">
+          Cyber Defense System | SOC Analyst Console | Type <span class="text-white font-bold">help</span> to explore
+        </p>
+        <hr class="border-gray-800 mb-3">
+      </div>
+
+      <!-- Output Area -->
+      <div id="terminal-output" class="flex-1 px-5 overflow-y-auto overflow-x-hidden scrollbar-custom pb-4 space-y-1"></div>
+
+      <!-- Input -->
+      <div class="shrink-0 border-t border-gray-800 bg-gray-950 px-5 py-3 flex items-center gap-2 cursor-text" onclick="document.getElementById('cmd-input').focus()">
+        <span class="text-terminalGreen font-bold text-sm whitespace-nowrap">root@madhav:~$</span>
+        <input id="cmd-input" type="text" autocomplete="off" spellcheck="false"
+          class="flex-1 bg-transparent border-none outline-none text-white font-mono text-sm caret-terminalGreen placeholder-gray-700"
+          placeholder="Enter command..." autofocus>
+        <span class="text-gray-600 text-xs hidden md:block">↑↓ history | Tab autocomplete</span>
+      </div>
+      <!-- Live Threat Feed -->
+      <div class="shrink-0 border-t border-gray-900 bg-black px-4 py-1 flex items-center gap-2 overflow-hidden">
+        <span class="text-alertRed text-xs font-bold shrink-0 cursor-blink" style="animation:blink 1.2s step-end infinite">◉ LIVE</span>
+        <div id="threat-ticker" class="text-xs text-gray-600 whitespace-nowrap overflow-hidden">Initializing threat feed...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TEMPLATES ===================== -->
+
+  <!-- HELP -->
+  <template id="tpl-help">
+    <div class="border border-gray-800 rounded-lg p-4 bg-gray-950/60 animate-slide-up my-2">
+      <div class="text-cyberBlue font-bold mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info"></i> AVAILABLE MODULES
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+        <div><span class="text-white font-bold w-24 inline-block">whoami</span><span class="text-gray-400">— Profile & identity</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">skills</span><span class="text-gray-400">— Full skills matrix</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">projects</span><span class="text-gray-400">— Project showcase</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">scenarios</span><span class="text-gray-400">— Hacking simulations</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">thm</span><span class="text-gray-400">— TryHackMe progress</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">contact</span><span class="text-gray-400">— Establish connection</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">cv</span><span class="text-gray-400">— View Curriculum Vitae</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">ls</span><span class="text-gray-400">— List directory</span></div>
+        <div><span class="text-white font-bold w-24 inline-block">clear</span><span class="text-gray-400">— Clear terminal</span></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- WHOAMI -->
+  <template id="tpl-whoami">
+    <div class="border border-gray-800 rounded-lg p-5 bg-gray-950/60 animate-slide-up my-2">
+      <div class="flex items-center gap-4 mb-5 pb-4 border-b border-gray-800">
+        <div class="w-16 h-16 rounded-full border-2 border-terminalGreen glow-green bg-black flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-user-secret text-3xl"></i>
+        </div>
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white">Madhavkumar Mycharla</h2>
+          <div class="text-cyberBlue text-sm">Computer Technician | Aspiring SOC Analyst</div>
+          <div class="text-gray-500 text-xs mt-1 flex flex-wrap gap-2 items-center">
+            <span><i class="fa-solid fa-location-dot mr-1"></i>Andhra Pradesh, India</span>
+            <span class="text-gray-800">|</span>
+            <span><i class="fa-solid fa-building mr-1"></i>GITAM University</span>
+            <button onclick="COMMANDS.cv()" class="ml-auto bg-terminalGreen/10 border border-terminalGreen/40 text-terminalGreen text-[10px] px-2 py-0.5 rounded hover:bg-terminalGreen hover:text-black transition-all">
+              <i class="fa-solid fa-file-pdf mr-1"></i>View CV
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-5">
+        Computer Technician at GITAM University with strong hands-on experience in system troubleshooting, lab operations, and software management. Actively developing skills in ethical hacking, vulnerability assessment, and network security through TryHackMe. Goal: <span class="text-terminalGreen font-bold">SOC Analyst</span> specializing in threat detection and incident response.
+      </p>
+      <!-- Education -->
+      <div class="border border-gray-800 rounded p-3 mb-4 bg-black/50">
+        <div class="text-cyberBlue font-bold mb-2 text-sm"><i class="fa-solid fa-graduation-cap mr-2"></i>Education</div>
+        <ul class="text-gray-300 text-xs space-y-2 list-none">
+          <li>
+            <div class="text-white font-bold">Master of Computer Applications (MCA)</div>
+            <div class="text-terminalGreen text-opacity-70 italic">Currently Pursuing</div>
+          </li>
+          <li>
+            <div class="text-white font-bold">Bachelor of Computer Science</div>
+            <div class="text-gray-500">2018 - 2021</div>
+          </li>
+        </ul>
+      </div>
+      <!-- Experience -->
+      <div class="border border-gray-800 rounded p-3 mb-4 bg-black/50">
+        <div class="text-yellow-400 font-bold mb-2 text-sm"><i class="fa-solid fa-briefcase mr-2"></i>Experience — GITAM University</div>
+        <ul class="text-gray-300 text-xs space-y-1 list-disc list-inside">
+          <li>Managed lab systems for UG &amp; PG students</li>
+          <li>Installed academic &amp; technical software</li>
+          <li>Resolved hardware, OS, and network issues</li>
+          <li>Maintained system readiness and coordinated with faculty</li>
+        </ul>
+      </div>
+      <!-- Skills Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+        <div>
+          <div class="text-terminalGreen font-bold mb-2"><i class="fa-solid fa-shield-halved mr-1"></i>Cybersecurity</div>
+          <div class="space-y-1">
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-terminalGreen transition-colors cursor-default">Reconnaissance</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-terminalGreen transition-colors cursor-default">Vuln Assessment</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-terminalGreen transition-colors cursor-default">XSS &amp; SQLi</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-terminalGreen transition-colors cursor-default">Kali Linux</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-cyberBlue font-bold mb-2"><i class="fa-solid fa-network-wired mr-1"></i>Technical</div>
+          <div class="space-y-1">
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-cyberBlue transition-colors cursor-default">Win Troubleshoot</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-cyberBlue transition-colors cursor-default">OS Maintenance</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-cyberBlue transition-colors cursor-default">Networking</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-cyberBlue transition-colors cursor-default">Lab Infra Mgmt</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-alertRed font-bold mb-2"><i class="fa-solid fa-code mr-1"></i>Dev</div>
+          <div class="space-y-1">
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-alertRed transition-colors cursor-default">HTML / CSS</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-alertRed transition-colors cursor-default">Tailwind CSS</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-alertRed transition-colors cursor-default">Static Sites</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-yellow-400 font-bold mb-2"><i class="fa-solid fa-toolbox mr-1"></i>Tools</div>
+          <div class="space-y-1">
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-yellow-400 transition-colors cursor-default">Nmap</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-yellow-400 transition-colors cursor-default">Burp Suite</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-yellow-400 transition-colors cursor-default">Wireshark</div>
+            <div class="bg-gray-800 rounded px-2 py-1 border border-gray-700 hover:border-yellow-400 transition-colors cursor-default">TryHackMe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- PROJECTS -->
+  <template id="tpl-projects">
+    <div class="animate-slide-up my-2 space-y-3">
+      <div class="text-white font-bold flex items-center gap-2"><i class="fa-solid fa-folder-open text-terminalGreen"></i> Deployed Assets</div>
+      <div class="border border-terminalGreen/40 rounded-lg p-4 bg-black relative overflow-hidden group hover:border-terminalGreen transition-colors">
+        <div class="absolute top-0 right-0 bg-terminalGreen text-black text-xs font-bold px-2 py-0.5 rounded-bl">FLAGSHIP</div>
+        <div class="absolute inset-0 bg-terminalGreen/3 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <h3 class="text-terminalGreen font-bold mb-1"><i class="fa-solid fa-spider mr-2"></i>Web Vulnerability Scanner</h3>
+        <p class="text-gray-400 text-xs mb-3">Custom-built tool to detect XSS, SQLi, and misconfigurations in web applications.</p>
+        <ul class="text-gray-300 text-xs space-y-1 list-disc list-inside mb-3">
+          <li>Automated XSS &amp; SQL Injection detection</li>
+          <li>Planned: Nmap &amp; Nuclei integration</li>
+          <li>Report export: HTML / PDF / JSON</li>
+        </ul>
+        <div class="flex gap-2 flex-wrap">
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-cyberBlue border border-gray-700">Python</span>
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-cyberBlue border border-gray-700">Security</span>
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-yellow-400 border border-gray-700">In Development</span>
+        </div>
+      </div>
+      <div class="border border-gray-700 rounded-lg p-4 bg-gray-950/60 hover:border-gray-500 transition-colors">
+        <h3 class="text-white font-bold mb-1"><i class="fa-solid fa-globe mr-2 text-cyberBlue"></i>Static Portfolio Website</h3>
+        <p class="text-gray-400 text-xs mb-3">Responsive static portfolio built as a sandbox for understanding and testing web attack surfaces.</p>
+        <div class="flex gap-2 flex-wrap">
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-gray-300 border border-gray-700">HTML/CSS</span>
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-gray-300 border border-gray-700">Tailwind</span>
+          <span class="text-xs bg-gray-800 px-2 py-0.5 rounded text-terminalGreen border border-gray-700">Live</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- SCENARIOS -->
+  <template id="tpl-scenarios">
+    <div class="border border-gray-800 rounded-lg p-5 bg-gray-950/60 animate-slide-up my-2">
+      <div class="text-white font-bold mb-1 flex items-center gap-2"><i class="fa-solid fa-biohazard text-alertRed"></i>Cyber Defense Scenarios</div>
+      <p class="text-gray-500 text-xs mb-4">Click a scenario to run the interactive simulation below.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <button onclick="runScenario('recon', this)" class="border border-gray-700 hover:border-terminalGreen bg-gray-900 hover:bg-gray-800 rounded-lg p-3 text-left transition-all group">
+          <div class="text-terminalGreen font-bold text-sm mb-1 group-hover:text-glow-green"><i class="fa-solid fa-satellite-dish mr-2"></i>Scenario 1</div>
+          <div class="text-gray-400 text-xs">Recon Mission<br><span class="text-gray-600">Nmap scan simulation</span></div>
+        </button>
+        <button onclick="runScenario('attack', this)" class="border border-gray-700 hover:border-alertRed bg-gray-900 hover:bg-gray-800 rounded-lg p-3 text-left transition-all group">
+          <div class="text-alertRed font-bold text-sm mb-1"><i class="fa-solid fa-bug mr-2"></i>Scenario 2</div>
+          <div class="text-gray-400 text-xs">Web Attack<br><span class="text-gray-600">XSS &amp; SQLi demo</span></div>
+        </button>
+        <button onclick="runScenario('defense', this)" class="border border-gray-700 hover:border-cyberBlue bg-gray-900 hover:bg-gray-800 rounded-lg p-3 text-left transition-all group">
+          <div class="text-cyberBlue font-bold text-sm mb-1"><i class="fa-solid fa-shield mr-2"></i>Scenario 3</div>
+          <div class="text-gray-400 text-xs">SOC Detection<br><span class="text-gray-600">Log analysis &amp; response</span></div>
+        </button>
+      </div>
+      <div class="scenario-output-area hidden bg-black border border-gray-700 rounded-lg p-4 font-mono text-xs min-h-[180px] max-h-[280px] overflow-y-auto scrollbar-custom"></div>
+    </div>
+  </template>
+
+  <!-- THM -->
+  <template id="tpl-thm">
+    <div class="border border-gray-700 rounded-lg p-5 bg-[#0d1117] animate-slide-up my-2 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image:radial-gradient(#88cc14 1px,transparent 1px);background-size:22px 22px;"></div>
+      <div class="relative z-10">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-5">
+          <div class="flex-shrink-0 text-center">
+            <div class="w-20 h-20 rounded-xl border-2 border-[#88cc14] shadow-[0_0_15px_rgba(136,204,20,0.4)] overflow-hidden bg-gray-900 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-skull text-4xl" style="color:#88cc14"></i>
+            </div>
+            <div class="text-[#88cc14] text-xs font-bold">officialmadhav5</div>
+          </div>
+          <div class="flex-1 text-center md:text-left">
+            <div class="text-xl font-bold text-white mb-1">TryHackMe Profile</div>
+            <div class="flex items-center gap-2 justify-center md:justify-start mb-3">
+              <span style="color:#88cc14" class="font-bold text-sm"><i class="fa-solid fa-bolt mr-1"></i>Active Learner</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-4">Consistently completing rooms &amp; learning paths to build real-world penetration testing and SOC analysis skills.</p>
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="bg-gray-900 rounded-lg p-3 border border-gray-700 text-center">
+                <i class="fa-solid fa-desktop mb-1" style="color:#88cc14"></i>
+                <div class="text-white text-xs font-bold">Intro to Cyber</div>
+                <div class="text-gray-500 text-xs">Completed</div>
+              </div>
+              <div class="bg-gray-900 rounded-lg p-3 border border-gray-700 text-center">
+                <i class="fa-solid fa-network-wired mb-1" style="color:#88cc14"></i>
+                <div class="text-white text-xs font-bold">Pre-Security</div>
+                <div class="text-gray-500 text-xs">In Progress</div>
+              </div>
+              <div class="bg-gray-900 rounded-lg p-3 border border-gray-700 text-center">
+                <i class="fa-solid fa-globe mb-1" style="color:#88cc14"></i>
+                <div class="text-white text-xs font-bold">Web Fundamentals</div>
+                <div class="text-gray-500 text-xs">In Progress</div>
+              </div>
+            </div>
+            <a href="https://tryhackme.com/p/officialmadhav5" target="_blank"
+              class="inline-flex items-center gap-2 font-bold py-2 px-5 rounded-lg transition-all text-black text-sm"
+              style="background:#88cc14;box-shadow:0 0 12px rgba(136,204,20,0.35)">
+              View Full Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- CONTACT -->
+  <template id="tpl-contact">
+    <div class="border border-gray-800 rounded-lg p-5 bg-gray-950/60 animate-slide-up my-2">
+      <div class="text-white font-bold mb-1 flex items-center gap-2"><i class="fa-solid fa-satellite-dish text-cyberBlue"></i>Establish Connection</div>
+      <div class="text-gray-500 text-xs mb-4">Select a communication protocol to initiate handshake.</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="http://www.linkedin.com/in/madhavkumar-mycharla" target="_blank"
+          class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg hover:border-[#0A66C2] hover:bg-gray-800 transition-all group">
+          <div class="w-10 h-10 rounded-full bg-[#0A66C2] flex items-center justify-center text-white shrink-0">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+          <div>
+            <div class="text-white text-sm font-bold group-hover:text-cyberBlue transition-colors">LinkedIn</div>
+            <div class="text-gray-500 text-[10px] break-all">madhavkumar-mycharla</div>
+          </div>
+        </a>
+        <a href="https://github.com/MadhavMycharla123" target="_blank"
+          class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg hover:border-white hover:bg-gray-800 transition-all group">
+          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black shrink-0">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <div class="text-white text-sm font-bold group-hover:text-gray-400 transition-colors">GitHub</div>
+            <div class="text-gray-500 text-[10px] break-all">MadhavMycharla123</div>
+          </div>
+        </a>
+        <a href="mailto:officialmadhav5&#64;gmail.com"
+          class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg hover:border-terminalGreen hover:bg-gray-800 transition-all group">
+          <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-terminalGreen shrink-0 border border-gray-700 group-hover:bg-terminalGreen group-hover:text-black transition-colors">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <div class="text-white text-sm font-bold group-hover:text-terminalGreen transition-colors">Email</div>
+            <div class="text-gray-500 text-[10px] break-all">officialmadhav5@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+917799196041"
+          class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg hover:border-yellow-400 hover:bg-gray-800 transition-all group">
+          <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-yellow-400 shrink-0 border border-gray-700 group-hover:bg-yellow-400 group-hover:text-black transition-colors">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <div class="text-white text-sm font-bold group-hover:text-yellow-400 transition-colors">Phone</div>
+            <div class="text-gray-500 text-[10px]">+91 7799196041</div>
+          </div>
+        </a>
+      </div>
+      <div class="mt-4 bg-black border border-gray-800 rounded p-3 text-xs text-gray-500 font-mono">
+        <span class="text-terminalGreen">$</span> connect madhav --protocol=secure<br>
+        <span class="text-cyberBlue">&gt; Handshake initiated... Awaiting response.</span>
+      </div>
+    </div>
+  </template>
+
+  <!-- SKILLS (visual bars - separate from whoami) -->
+  <template id="tpl-skills">
+    <div class="border border-gray-800 rounded-lg p-5 bg-gray-950/60 animate-slide-up my-2">
+      <div class="text-white font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-bar text-cyberBlue"></i> Skills Matrix — Visual Proficiency</div>
+      <div class="space-y-4">
+        <div>
+          <div class="text-terminalGreen text-xs font-bold mb-2 uppercase tracking-wider">Cybersecurity</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Reconnaissance</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-terminalGreen h-2 rounded skill-bar" style="width:75%"></div></div><span class="text-gray-500 text-xs w-8">75%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Vulnerability Assessment</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-terminalGreen h-2 rounded skill-bar" style="width:65%"></div></div><span class="text-gray-500 text-xs w-8">65%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Web Security (XSS/SQLi)</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-terminalGreen h-2 rounded skill-bar" style="width:60%"></div></div><span class="text-gray-500 text-xs w-8">60%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Kali Linux</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-terminalGreen h-2 rounded skill-bar" style="width:45%"></div></div><span class="text-gray-500 text-xs w-8">45%</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="text-cyberBlue text-xs font-bold mb-2 uppercase tracking-wider">IT Operations</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Windows Troubleshooting</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-cyberBlue h-2 rounded skill-bar" style="width:90%"></div></div><span class="text-gray-500 text-xs w-8">90%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">OS Maintenance</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-cyberBlue h-2 rounded skill-bar" style="width:85%"></div></div><span class="text-gray-500 text-xs w-8">85%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Networking Basics</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-cyberBlue h-2 rounded skill-bar" style="width:70%"></div></div><span class="text-gray-500 text-xs w-8">70%</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="text-yellow-400 text-xs font-bold mb-2 uppercase tracking-wider">Tools</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Nmap</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-yellow-400 h-2 rounded skill-bar" style="width:70%"></div></div><span class="text-gray-500 text-xs w-8">70%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Burp Suite</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-yellow-400 h-2 rounded skill-bar" style="width:40%"></div></div><span class="text-gray-500 text-xs w-8">40%</span></div>
+            <div class="flex items-center gap-3"><span class="text-gray-400 text-xs w-40 shrink-0">Wireshark</span><div class="flex-1 bg-gray-800 rounded h-2"><div class="bg-yellow-400 h-2 rounded skill-bar" style="width:35%"></div></div><span class="text-gray-500 text-xs w-8">35%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- CERTS -->
+  <template id="tpl-certs">
+    <div class="border border-gray-800 rounded-lg p-5 bg-gray-950/60 animate-slide-up my-2">
+      <div class="text-white font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-certificate text-yellow-400"></i> Certifications &amp; Learning Paths</div>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg bg-black/50">
+          <div class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center shrink-0" style="color:#88cc14"><i class="fa-solid fa-skull"></i></div>
+          <div class="flex-1">
+            <div class="text-white text-sm font-bold">TryHackMe — Pre-Security Path</div>
+            <div class="text-gray-500 text-xs">Networking, Linux, Web Fundamentals</div>
+          </div>
+          <span class="text-xs bg-yellow-900/50 text-yellow-400 border border-yellow-700 px-2 py-0.5 rounded">In Progress</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg bg-black/50">
+          <div class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center shrink-0 text-cyberBlue"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="flex-1">
+            <div class="text-white text-sm font-bold">CompTIA Security+</div>
+            <div class="text-gray-500 text-xs">Threat detection, network security, incident response</div>
+          </div>
+          <span class="text-xs bg-blue-900/50 text-cyberBlue border border-blue-700 px-2 py-0.5 rounded">Planned</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 border border-gray-700 rounded-lg bg-black/50">
+          <div class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center shrink-0 text-terminalGreen"><i class="fa-solid fa-terminal"></i></div>
+          <div class="flex-1">
+            <div class="text-white text-sm font-bold">eJPT (eLearnSecurity Junior PT)</div>
+            <div class="text-gray-500 text-xs">Penetration testing fundamentals</div>
+          </div>
+          <span class="text-xs bg-blue-900/50 text-cyberBlue border border-blue-700 px-2 py-0.5 rounded">Planned</span>
+        </div>
+      </div>
+      <div class="mt-3 text-gray-600 text-xs">[ Update this section as you earn certifications ]</div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
