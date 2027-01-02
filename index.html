@@ -25,6 +25,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%2300FF41' font-family='monospace'>$_</text></svg>">
+<style>
+#launch-strip{display:flex;gap:7px;overflow:auto;flex:none;padding:9px 16px;background:#07140f;border-top:1px solid #1c3b2f;scrollbar-width:thin}#launch-strip button{font:13px ui-monospace,monospace;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:7px;background:#0c231b;color:#bbf7d0;border:1px solid #28543d}#launch-strip button:hover,#launch-strip button:focus-visible,#launch-strip button[aria-pressed=true]{background:#98ffbb;color:#082516}#cmd-input{min-width:0}html.calm-terminal *{animation:none!important;transition:none!important}html.calm-terminal canvas{visibility:hidden}@media(max-width:560px){#cmd-input{font-size:16px}#launch-strip{padding:6px 8px}}
+</style>
 </head>
 <body class="bg-cyberBlack text-terminalGreen font-mono overflow-hidden h-screen w-screen relative">
 
@@ -537,5 +540,11 @@
   </template>
 
   <script src="script.js"></script>
+<script>
+(()=>{const strip=document.createElement('nav'),cmd=document.getElementById('cmd-input');strip.id='launch-strip';strip.setAttribute('aria-label','Portfolio commands');cmd.setAttribute('aria-label','Terminal command');cmd.parentElement.before(strip);
+for(const [key,title] of Object.entries({whoami:'Profile',projects:'Projects',scenarios:'SOC scenarios',skills:'Skills',certs:'Certificates',contact:'Contact',help:'Help'})){
+ const b=document.createElement('button');b.textContent=title;b.title=key;b.onclick=()=>{const draft=cmd.value;cmd.value=key;cmd.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',cancelable:true}));cmd.value=draft};strip.append(b)}
+const quiet=document.createElement('button');quiet.textContent='Reduce motion';function motion(on){document.documentElement.classList.toggle('calm-terminal',on);quiet.setAttribute('aria-pressed',String(on))}quiet.onclick=()=>motion(!document.documentElement.classList.contains('calm-terminal'));motion(matchMedia('(prefers-reduced-motion: reduce)').matches);strip.append(quiet)})();
+</script>
 </body>
 </html>
